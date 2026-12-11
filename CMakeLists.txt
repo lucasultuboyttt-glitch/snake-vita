@@ -6,14 +6,19 @@ if(NOT DEFINED CMAKE_TOOLCHAIN_FILE)
     message(FATAL_ERROR "VITASDK non configurato")
   endif()
 endif()
-project(SnakeRemasteredVita)
+project(SnakeRemasteredVita C)
 include("${VITASDK}/share/vita.cmake" REQUIRED)
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wl,-q -std=gnu11")
 set(VITA_APP_NAME "Snake Remastered")
 set(VITA_TITLEID "SNKR00001")
 set(VITA_VERSION "01.00")
 add_executable(${PROJECT_NAME} src/main.c)
 target_compile_options(${PROJECT_NAME} PRIVATE -O2 -Wall)
-target_link_libraries(${PROJECT_NAME} vita2d SceCtrl_stub SceDisplay_stub SceGxm_stub SceSysmodule_stub SceKernel_stub ScePgf_stub ScePvf_stub)
+target_link_libraries(${PROJECT_NAME}
+  vita2d
+  SceDisplay_stub SceGxm_stub SceSysmodule_stub SceCtrl_stub
+  ScePgf_stub ScePvf_stub SceCommonDialog_stub
+  freetype png jpeg z m c)
 vita_create_self(${PROJECT_NAME}.self ${PROJECT_NAME})
 vita_create_vpk(${PROJECT_NAME}.vpk ${VITA_TITLEID} ${PROJECT_NAME}.self
   VERSION ${VITA_VERSION}
