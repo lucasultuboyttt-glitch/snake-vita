@@ -4,6 +4,7 @@
 #include <time.h>
 #include <psp2/ctrl.h>
 #include <psp2/kernel/processmgr.h>
+#include <psp2/kernel/threadmgr.h>
 #include <vita2d.h>
 
 #define SW 960
@@ -26,7 +27,6 @@ static vita2d_pgf *g_font;
 static unsigned long long last_step;
 
 static unsigned long long now_ms(void) { return (unsigned long long)(sceKernelGetProcessTimeWide()/1000ULL); }
-static int same(Point a, Point b) { return a.x==b.x && a.y==b.y; }
 static int on_snake(int x,int y) { int i; for(i=0;i<snake_len;i++) if(snake[i].x==x&&snake[i].y==y) return 1; return 0; }
 static int on_block(int x,int y) { int i; for(i=0;i<block_count;i++) if(blocks[i].x==x&&blocks[i].y==y) return 1; return 0; }
 static void spawn_food(void) { int tries=0; do { food.x=rand()%COLS; food.y=rand()%ROWS; tries++; } while((on_snake(food.x,food.y)||on_block(food.x,food.y))&&tries<2000); }
@@ -51,7 +51,7 @@ static void draw_game(void){
     rect(31+food.x*CELL,61+food.y*CELL,18,18,RGBA8(255,104,126,255));
     for(i=snake_len-1;i>=0;i--)rect(31+snake[i].x*CELL,61+snake[i].y*CELL,18,18,i==0?RGBA8(148,255,185,255):RGBA8(54,187,117,255));
     if(boss_mode){rect(31+boss_x*CELL,61+boss_y*CELL,18,18,RGBA8(186,117,255,255));}
-    if(state==MENU){rect(210,160,540,230,RGBA8(16,28,45,245));draw_center("SNAKE REMASTERED",218,RGBA8(115,240,162,255),1.35f);draw_center("VITA EDITION",250,RGBA8(190,210,232,255),0.85f);draw_center("X  CLASSIC",302,RGBA8(255,255,255,255),0.9f);draw_center("O  BOSS FIGHT",332,RGBA8(199,139,255,255),0.9f);draw_center("D-PAD per muoverti",366,RGBA8(155,177,204,255),0.7f);}
+    if(state==MENU){rect(210,160,540,230,RGBA8(16,28,45,245));draw_center("SNAKE REMASTERED",218,RGBA8(115,240,162,255),1.35f);draw_center("VITA EDITION",250,RGBA8(190,210,232,255),0.85f);draw_center("X  CLASSIC",302,RGBA8(255,255,255,255),0.9f);draw_center("O  BOSS FIGHT",332,RGBA8(199,139,255,255),0.9f);draw_center("D-PAD o STICK per muoverti",366,RGBA8(155,177,204,255),0.7f);}
     else if(state==PAUSED){rect(300,215,360,110,RGBA8(16,28,45,245));draw_center("PAUSA",260,RGBA8(255,255,255,255),1.2f);draw_center("X PER RIPRENDERE",300,RGBA8(115,240,162,255),0.8f);}
     else if(state==GAMEOVER||state==WIN){rect(270,205,420,135,RGBA8(16,28,45,245));draw_center(state==WIN?"HAI VINTO!":"PARTITA FINITA",252,state==WIN?RGBA8(115,240,162,255):RGBA8(255,120,135,255),1.1f);draw_center("X PER RIGIOCARE   O PER MENU",300,RGBA8(235,243,255,255),0.72f);}
     draw_text(30,535,"START: pausa  |  X: conferma  |  O: indietro",RGBA8(130,150,178,255),0.62f);
@@ -65,7 +65,6 @@ static void step_game(void){
     for(i=snake_len;i>0;i--) { snake[i]=snake[i-1]; }
     snake[0]=head;
     if(head.x==food.x&&head.y==food.y){if(snake_len<MAX_SNAKE-1)snake_len++;score+=10;if(score>best_score)best_score=score;spawn_food();if(speed_ms>65)speed_ms-=2;}
-    else snake_len--;
     if(boss_mode){tick_count++;if(tick_count%10==0){boss_x--;if(boss_x<30)boss_x=38;if((rand()%3)==0)boss_y+=(rand()%3)-1;if(boss_y<1)boss_y=1;if(boss_y>=ROWS-1)boss_y=ROWS-2;}
         if(head.x==boss_x-1&&head.y==boss_y){boss_hp-=20;score+=5;if(boss_hp<=0){state=WIN;if(score>best_score)best_score=score;}}
     }
@@ -77,7 +76,9 @@ int main(void){
     while(running){sceCtrlPeekBufferPositive(0,&pad,1);b=pad.buttons;pressed=b&~old_buttons;old_buttons=b;
         if(state==MENU){if(pressed&SCE_CTRL_CROSS)start_game(0);else if(pressed&SCE_CTRL_CIRCLE)start_game(1);else if(pressed&SCE_CTRL_START)running=0;}
         else if(state==PLAYING){if(pressed&SCE_CTRL_START)state=PAUSED;
-            if((pressed&SCE_CTRL_UP)&&dy!=1){ndx=0;ndy=-1;}else if((pressed&SCE_CTRL_DOWN)&&dy!=-1){ndx=0;ndy=1;}else if((pressed&SCE_CTRL_LEFT)&&dx!=1){ndx=-1;ndy=0;}else if((pressed&SCE_CTRL_RIGHT)&&dx!=-1){ndx=1;ndy=0;}
+            {int sx=(int)pad.lx-128,sy=(int)pad.ly-128;unsigned int dir=pressed;
+             if(abs(sx)>=abs(sy)){if(sx>50)dir|=SCE_CTRL_RIGHT;else if(sx<-50)dir|=SCE_CTRL_LEFT;}else{if(sy>50)dir|=SCE_CTRL_DOWN;else if(sy<-50)dir|=SCE_CTRL_UP;}
+             if((dir&SCE_CTRL_UP)&&dy!=1){ndx=0;ndy=-1;}else if((dir&SCE_CTRL_DOWN)&&dy!=-1){ndx=0;ndy=1;}else if((dir&SCE_CTRL_LEFT)&&dx!=1){ndx=-1;ndy=0;}else if((dir&SCE_CTRL_RIGHT)&&dx!=-1){ndx=1;ndy=0;}}
             if(now_ms()-last_step>=(unsigned long long)speed_ms){step_game();last_step=now_ms();}}
         else if(state==PAUSED){if(pressed&SCE_CTRL_CROSS)state=PLAYING;else if(pressed&SCE_CTRL_CIRCLE)state=MENU;}
         else if(state==GAMEOVER||state==WIN){if(pressed&SCE_CTRL_CROSS)start_game(boss_mode);else if(pressed&SCE_CTRL_CIRCLE)state=MENU;}
