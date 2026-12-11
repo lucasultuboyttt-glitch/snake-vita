@@ -92,6 +92,29 @@ def make_foreground():
         d.line([P(cx, base_y - h - 1), P(cx, base_y - h - 4)], fill=(20, 14, 10, 255), width=2)
         CANDLES.append((int(cx), int(base_y - h - 5)))
     candle(548, 470, 30, 10); candle(584, 492, 20, 9); candle(500, 498, 40, 12); candle(462, 520, 18, 9)
+    # ---- secondo teschio piccolo e ossa spezzate
+    def small_skull(ox, oy, s_, tilt_col=(176, 168, 146)):
+        m2 = Image.new('L', (W * S, H * S), 0); skull_mask(ImageDraw.Draw(m2), ox * S, oy * S, s_ * S)
+        a2 = np.asarray(m2, dtype=float) / 255
+        im.alpha_composite(Image.fromarray(np.dstack([np.full(a2.shape, float(tilt_col[0])), np.full(a2.shape, float(tilt_col[1])), np.full(a2.shape, float(tilt_col[2])), a2 * 255]).astype(np.uint8), 'RGBA'))
+        dd = ImageDraw.Draw(im)
+        def Q2(x, y): return ((ox + x * s_) * S, (oy + y * s_) * S)
+        dd.ellipse([*Q2(27, 31), *Q2(45, 49)], fill=(6, 6, 10, 255)); dd.ellipse([*Q2(55, 31), *Q2(73, 49)], fill=(6, 6, 10, 255))
+        dd.polygon([Q2(50, 50), Q2(44, 62), Q2(56, 62)], fill=(6, 6, 10, 255))
+    small_skull(626, 508, 0.34)
+    small_skull(412, 500, 0.30, (150, 144, 126))
+    def bone(x0, y0, x1, y1, w=5):
+        dd = ImageDraw.Draw(im)
+        dd.line([P(x0, y0), P(x1, y1)], fill=(6, 6, 10, 255), width=int((w + 2) * S))
+        dd.line([P(x0, y0), P(x1, y1)], fill=(196, 185, 163, 255), width=int(w * S))
+        dd.line([P(x0, y0 - 1), P(x1, y1 - 1)], fill=(226, 216, 192, 255), width=max(1, S))
+        for (kx, ky) in ((x0, y0), (x1, y1)):
+            for off in (-3, 3):
+                dd.ellipse([*P(kx - 4, ky + off - 4), *P(kx + 4, ky + off + 4)], fill=(6, 6, 10, 255))
+            for off in (-3, 3):
+                dd.ellipse([*P(kx - 3, ky + off - 3), *P(kx + 3, ky + off + 3)], fill=(196, 185, 163, 255))
+    bone(566, 530, 602, 537); bone(574, 540, 600, 524); bone(402, 528, 436, 535)
+    bone(520, 534, 538, 526, 4); bone(300, 530, 330, 538, 4)
     # ---- colonna sinistra
     for k in range(S * 62):
         t = k / (S * 62.0)

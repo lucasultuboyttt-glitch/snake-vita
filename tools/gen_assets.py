@@ -9,7 +9,8 @@ def main():
     art_scene.make_castle()
     art_snake.make_snake(); art_snake.make_rune()
     art_fg.make_foreground(); art_fg.make_flames_and_glows(); art_fg.make_vignette_shade()
-    art_ui.make_title(); art_ui.make_buttons(); art_ui.make_hint()
+    art_ui.make_title(); art_ui.make_buttons(); art_ui.make_hint(); art_ui.make_version(); art_ui.make_frame()
+    import gen_sfx; gen_sfx.make_all()
     hdr = os.path.join(HERE, '..', 'src', 'art_layout.h')
     L = ['/* GENERATO da tools/gen_assets.py - non modificare a mano */', '#ifndef ART_LAYOUT_H', '#define ART_LAYOUT_H', '']
     L.append('#define ART_MOON_X %d\n#define ART_MOON_Y %d' % MOON)
@@ -20,8 +21,8 @@ def main():
     L.append('static const int ART_CANDLES[][2] = {%s};' % ', '.join('{%d, %d}' % c for c in art_fg.CANDLES))
     L.append('#define ART_WINDOW_COUNT %d' % len(art_scene.LIT_WINDOWS))
     L.append('static const int ART_WINDOWS[][2] = {%s};' % ', '.join('{%d, %d}' % c for c in art_scene.LIT_WINDOWS))
-    L.append('#define ART_TITLE_W 610\n#define ART_TITLE_H 186')
-    L.append('#define ART_BTN_W 354\n#define ART_BTN_H 70')
+    L.append('#define ART_TITLE_W %d\n#define ART_TITLE_H %d' % (art_ui.TITLE_W, art_ui.TITLE_H))
+    L.append('#define ART_BTN_W %d\n#define ART_BTN_H %d' % (art_ui.BW, art_ui.BH))
     L += ['', '#endif', '']
     open(hdr, 'w').write('\n'.join(L))
 main()

@@ -15,9 +15,9 @@
 static const int ART_CANDLES[][2] = {{548, 435}, {584, 467}, {500, 453}, {462, 497}};
 #define ART_WINDOW_COUNT 5
 static const int ART_WINDOWS[][2] = {{430, 295}, {454, 352}, {346, 310}, {563, 264}, {284, 351}};
-#define ART_TITLE_W 610
-#define ART_TITLE_H 186
-#define ART_BTN_W 354
+#define ART_TITLE_W 400
+#define ART_TITLE_H 150
+#define ART_BTN_W 360
 #define ART_BTN_H 70
 
 #endif

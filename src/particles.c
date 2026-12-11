@@ -2,14 +2,22 @@
 #include "particles.h"
 #include "anim.h"
 #include "render.h"
+#include "art_layout.h"
 
 #define MAX_P 110
-enum { K_EMBER, K_SPIRIT, K_DUST, K_SPARK };
+enum { K_EMBER, K_SPIRIT, K_DUST, K_SPARK, K_SMOKE };
+#define MAX_AMBIENT 15      /* fumo/polvere/braci/spiriti contemporanei (le scintille del menu sono a parte) */
 
 typedef struct { float x, y, vx, vy, age, life, phase; int kind, size, alive; } Particle;
 
 static Particle g_p[MAX_P];
-static float g_acc_ember, g_acc_spirit, g_acc_dust;
+static float g_acc_ember, g_acc_spirit, g_acc_dust, g_acc_smoke;
+
+static int ambient_alive(void) {
+    int i, n = 0;
+    for (i = 0; i < MAX_P; i++) if (g_p[i].alive && g_p[i].kind != K_SPARK) n++;
+    return n;
+}
 static const float k_size_px[3] = { 6.0f, 10.0f, 16.0f };
 
 static Particle *spawn(void) {
@@ -21,7 +29,7 @@ static Particle *spawn(void) {
 void particles_init(void) {
     int i;
     for (i = 0; i < MAX_P; i++) g_p[i].alive = 0;
-    g_acc_ember = g_acc_spirit = g_acc_dust = 0;
+    g_acc_ember = g_acc_spirit = g_acc_dust = g_acc_smoke = 0;
     rng_seed(20260611u);
 }
 
@@ -41,13 +49,23 @@ void particles_burst(float x, float y, int n) {
 void particles_update(float dt) {
     int i;
     /* emissione: faville dal teschio e dalle candele, spiriti dal cerchio runico, polvere ovunque */
-    g_acc_ember += dt * 4.0f; g_acc_spirit += dt * 3.2f; g_acc_dust += dt * 3.5f;
+    g_acc_ember += dt * 1.3f; g_acc_spirit += dt * 0.9f; g_acc_dust += dt * 0.8f; g_acc_smoke += dt * 1.1f;
+    if (ambient_alive() >= MAX_AMBIENT) g_acc_ember = g_acc_spirit = g_acc_dust = g_acc_smoke = 0.0f;   /* tetto 15 */
     while (g_acc_ember >= 1.0f) {
         Particle *p = spawn(); g_acc_ember -= 1.0f;
         if (p) {
             p->kind = K_EMBER; p->size = (rng_f() < 0.6f) ? 0 : 1;
             p->x = 500 + rng_range(-14, 80); p->y = 440 + rng_range(-8, 20);
             p->vx = rng_range(-6, 10); p->vy = -rng_range(18, 44); p->life = rng_range(2.0f, 3.8f);
+        }
+    }
+    while (g_acc_smoke >= 1.0f) {    /* fumo sottile che sale dalle candele */
+        Particle *p = spawn(); g_acc_smoke -= 1.0f;
+        if (p) {
+            int c = (int)(rng_f() * ART_CANDLE_COUNT); if (c >= ART_CANDLE_COUNT) c = ART_CANDLE_COUNT - 1;
+            p->kind = K_SMOKE; p->size = 2;
+            p->x = ART_CANDLES[c][0] + rng_range(-2, 2); p->y = ART_CANDLES[c][1] - 12.0f;
+            p->vx = rng_range(-3, 6); p->vy = -rng_range(14, 28); p->life = rng_range(3.0f, 4.5f);
         }
     }
     while (g_acc_spirit >= 1.0f) {
@@ -75,7 +93,7 @@ void particles_update(float dt) {
             p->vy += 220.0f * dt; p->vx *= (1.0f - 1.8f * dt);
             p->x += p->vx * dt; p->y += p->vy * dt;
         } else {
-            float sway = (p->kind == K_DUST) ? 4.0f : 11.0f;
+            float sway = (p->kind == K_DUST) ? 4.0f : (p->kind == K_SMOKE) ? 8.0f : 11.0f;
             p->x += (p->vx + sinf(p->phase + p->age * 1.7f) * sway) * dt;
             p->y += p->vy * dt;
         }
@@ -97,6 +115,7 @@ void particles_draw(const Assets *a) {
             case K_EMBER:  col = r_rgba(255, 150, 60, env * 0.95f); break;
             case K_SPIRIT: col = r_rgba(110, 240, 190, env * 0.75f); break;
             case K_DUST:   col = r_rgba(190, 205, 230, env * 0.40f); break;
+            case K_SMOKE:  col = r_rgba(150, 150, 160, env * 0.22f); break;
             default:       col = r_rgba(255, 214, 130, env); break;
         }
         r_tex_tint(a->ember[p->size], p->x - off, p->y - off, col);

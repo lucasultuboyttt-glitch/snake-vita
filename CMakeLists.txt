@@ -24,18 +24,19 @@ add_executable(${PROJECT_NAME}
   src/render.c
   src/anim.c
   src/log.c
+  src/audio.c
 )
 target_compile_options(${PROJECT_NAME} PRIVATE -O2 -Wall)
 target_link_libraries(${PROJECT_NAME}
   vita2d
   SceDisplay_stub SceGxm_stub SceSysmodule_stub SceCtrl_stub
   ScePgf_stub ScePvf_stub SceCommonDialog_stub
-  SceAppMgr_stub
+  SceAppMgr_stub SceAudio_stub
   freetype png jpeg z m c)
 vita_create_self(${PROJECT_NAME}.self ${PROJECT_NAME})
 
-# Tutti i PNG della cartella assets/ vengono inseriti nel VPK
-file(GLOB ASSET_FILES RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/assets/*.png")
+# Tutti i PNG e WAV della cartella assets/ vengono inseriti nel VPK
+file(GLOB ASSET_FILES RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/assets/*.png" "${CMAKE_CURRENT_SOURCE_DIR}/assets/*.wav")
 set(ASSET_VPK_ARGS "")
 foreach(asset ${ASSET_FILES})
   list(APPEND ASSET_VPK_ARGS FILE ${asset} ${asset})

@@ -8,7 +8,7 @@
 typedef struct {
     vita2d_texture *sky, *clouds, *castle, *fog_far, *fog_near, *ground, *foreground;
     vita2d_texture *rune, *glow, *moonglow, *vignette, *shade;
-    vita2d_texture *title, *title_glow, *hint, *selector;
+    vita2d_texture *title, *title_glow, *hint, *selector, *menu_frame, *version;
     vita2d_texture *ember[3];
     vita2d_texture *flame[3];
     vita2d_texture *btn_n[MENU_ITEM_COUNT];

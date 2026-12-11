@@ -28,6 +28,7 @@ int assets_load(Assets *a) {
     a->moonglow = ld(a, "moonglow"); a->vignette = ld(a, "vignette");
     a->shade = ld(a, "shade");       a->title = ld(a, "title");
     a->title_glow = ld(a, "title_glow");
+    a->menu_frame = ld(a, "menu_frame"); a->version = ld(a, "version");
     a->hint = ld(a, "hint");         a->selector = ld(a, "selector");
     a->ember[0] = ld(a, "ember_s");  a->ember[1] = ld(a, "ember_m"); a->ember[2] = ld(a, "ember_l");
     for (i = 0; i < 3; i++) { snprintf(n, sizeof(n), "flame_%d", i); a->flame[i] = ld(a, n); }
@@ -44,7 +45,7 @@ void assets_free(Assets *a) {
     int i;
     fr(&a->sky); fr(&a->clouds); fr(&a->castle); fr(&a->fog_far); fr(&a->fog_near);
     fr(&a->ground); fr(&a->foreground); fr(&a->rune); fr(&a->glow); fr(&a->moonglow);
-    fr(&a->vignette); fr(&a->shade); fr(&a->title); fr(&a->title_glow); fr(&a->hint); fr(&a->selector);
+    fr(&a->vignette); fr(&a->shade); fr(&a->title); fr(&a->title_glow); fr(&a->hint); fr(&a->selector); fr(&a->menu_frame); fr(&a->version);
     for (i = 0; i < 3; i++) { fr(&a->ember[i]); fr(&a->flame[i]); }
     for (i = 0; i < MENU_ITEM_COUNT; i++) { fr(&a->btn_n[i]); fr(&a->btn_s[i]); }
     for (i = 0; i < ART_SNAKE_FRAMES; i++) fr(&a->snake[i]);

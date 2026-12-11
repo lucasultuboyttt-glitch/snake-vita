@@ -47,8 +47,14 @@ void bg_draw(const Bg *b, const Assets *a) {
     f0 = ((int)fpos) % ART_SNAKE_FRAMES;
     f1 = (f0 + 1) % ART_SNAKE_FRAMES;
     frac = fpos - floorf(fpos);
-    r_tex(a->snake[f0], ART_SNAKE_X, ART_SNAKE_Y);
-    r_tex_alpha(a->snake[f1], ART_SNAKE_X, ART_SNAKE_Y, frac);
+    {   /* respiro lento (0.15 Hz): le spire si dilatano appena, ancorate al pavimento */
+        float br = sinf(6.2832f * 0.15f * t);
+        float sy = 1.0f + 0.016f * br, sx = 1.0f + 0.007f * br;
+        float ox = ART_SNAKE_X - ART_SNAKE_W * 0.5f * (sx - 1.0f);
+        float oy = ART_SNAKE_Y - ART_SNAKE_H * (sy - 1.0f);
+        r_tex_scale_alpha(a->snake[f0], ox, oy, sx, sy, 1.0f);
+        r_tex_scale_alpha(a->snake[f1], ox, oy, sx, sy, frac);
+    }
 
     scroll(a->fog_near, b->near_x, 420.0f, 0.55f);
     r_tex(a->foreground, 0, 0);

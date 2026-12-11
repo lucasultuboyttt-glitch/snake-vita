@@ -8,6 +8,7 @@
 #include "assets.h"
 #include "game.h"
 #include "anim.h"
+#include "audio.h"
 
 int main(void) {
     Assets assets;
@@ -19,6 +20,7 @@ int main(void) {
     vita2d_init();
     vita2d_set_clear_color(RGBA8(4, 5, 10, 255));
     assets_load(&assets);
+    audio_init();
     game_init(&assets);
 
     last = sceKernelGetProcessTimeWide();
@@ -40,6 +42,7 @@ int main(void) {
     }
 
     vita2d_wait_rendering_done();
+    audio_shutdown();
     assets_free(&assets);
     vita2d_fini();
     log_close();

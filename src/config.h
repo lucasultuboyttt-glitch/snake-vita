@@ -17,12 +17,17 @@
 
 /* Layout del menu principale (coordinate dello schermo) */
 #define MENU_ITEM_COUNT 6
-#define MENU_X     574
-#define MENU_Y     186
-#define MENU_PITCH 54
-#define TITLE_X    116
-#define TITLE_Y    10
-#define HINT_X     580
-#define HINT_Y     518
+#define MENU_X     554      /* angolo sinistro della texture del pulsante (la targa parte a +26) */
+#define MENU_Y     97       /* 6 targhe 320x42 con 14 px di spazio, centrate in verticale */
+#define MENU_PITCH 56
+#define MENU_POPOUT 7.0f    /* spostamento a sinistra della voce selezionata (px) */
+#define FRAME_X    540      /* cornice in ferro del menu */
+#define FRAME_Y    0
+#define TITLE_X    124
+#define TITLE_Y    14
+#define HINT_X     700
+#define HINT_Y     516
+#define VER_X      22
+#define VER_Y      516
 
 #endif
