@@ -41,7 +41,7 @@ static void rect(int x,int y,int w,int h,unsigned int c){vita2d_draw_rectangle(x
 static void draw_center(const char *s,int y,unsigned int c,float scale){float w=vita2d_pgf_text_width(g_font,scale,s);draw_text((SW-w)/2,y,s,c,scale);}
 static void draw_game(void){
     int x,y,i; char buf[80];
-    vita2d_start_drawing();vita2d_clear_screen(RGBA8(7,13,24,255));
+    vita2d_start_drawing();vita2d_clear_screen();
     draw_text(28,38,"SNAKE REMASTERED",RGBA8(115,240,162,255),1.0f);
     sprintf(buf,"PUNTI %d",score);draw_text(760,38,buf,RGBA8(235,243,255,255),0.8f);
     if(boss_mode){sprintf(buf,"BOSS HP %d",boss_hp);draw_text(760,64,buf,RGBA8(199,139,255,255),0.7f);rect(760,72,160,7,RGBA8(50,60,80,255));rect(760,72,(160*boss_hp)/100,7,RGBA8(185,110,255,255));}
