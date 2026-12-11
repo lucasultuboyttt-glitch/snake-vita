@@ -18,7 +18,7 @@ target_link_libraries(${PROJECT_NAME}
   vita2d
   SceDisplay_stub SceGxm_stub SceSysmodule_stub SceCtrl_stub
   ScePgf_stub ScePvf_stub SceCommonDialog_stub
-  SceAppMgr_stub SceSharedFb_stub
+  SceAppMgr_stub
   freetype png jpeg z m c)
 vita_create_self(${PROJECT_NAME}.self ${PROJECT_NAME})
 vita_create_vpk(${PROJECT_NAME}.vpk ${VITA_TITLEID} ${PROJECT_NAME}.self
