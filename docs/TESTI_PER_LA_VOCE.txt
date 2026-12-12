@@ -1,0 +1,81 @@
+TESTI PER LA VOCE NARRANTE - un file audio per ogni blocco (nome: scena1, scena2, scena3, scena4a, scena4b, scena5, scena6, scena7)
+Formato: va bene qualunque (mp3, m4a, wav...). Registrare in ambiente silenzioso, senza musica. Lascia ~1 secondo di silenzio all'inizio e alla fine di ogni file.
+
+INDICAZIONI DI VOCE
+ - NARRATORE: voce profonda, calma e lenta, come un vecchio cantastorie. Pause dopo ogni frase. Tono piu' basso e freddo nei passaggi del tradimento.
+ - VESPERA (scene 6 e 7): voce femminile roca, sussurrata e tagliente, con disprezzo freddo. NON urlare. L'ultima frase di ogni blocco piu' lenta.
+ - IL RE (frase nella scena 4B, tra virgolette): voce maschile stanca e severa, la stessa del narratore ma piu' grave e solenne.
+ - Nelle scene 6 e 7 TUTTO il testo e' di Vespera, tranne l'ultima riga della scena 6 ("L'incantesimo si completa...") che e' del narratore.
+
+======================================================================
+SCENA 1 - IL REGNO   [file: scena1]
+======================================================================
+[NARRATORE] Un tempo esisteva un regno prospero, governato da un sovrano il cui potere sembrava non avere fine.
+
+======================================================================
+SCENA 2 - SAUL   [file: scena2]
+======================================================================
+[NARRATORE] Alla corte del re viveva un uomo di nome Saul. Era intelligente, ambizioso e convinto di essere sempre un passo avanti a chiunque.
+[NARRATORE] Aveva imparato a conoscere le debolezze delle persone e a sfruttarle a proprio vantaggio.
+[NARRATORE] Persino il sovrano, senza rendersene conto, era diventato una delle sue pedine.
+
+======================================================================
+SCENA 3 - L'INGANNO   [file: scena3]
+======================================================================
+[NARRATORE] Per anni Saul aveva tessuto le sue trame sotto gli occhi di tutti.
+[NARRATORE] Mentiva, manipolava e ingannava chiunque si mettesse sulla sua strada.
+[NARRATORE] E ogni volta riusciva a farla franca.
+[NARRATORE] Con il passare del tempo, iniziò a credere di essere intoccabile.
+
+======================================================================
+SCENA 4 (parte A) - LA PROMESSA   [file: scena4a]
+======================================================================
+[NARRATORE] Dopo anni di fiducia, il sovrano decise di fare a Saul una promessa: sarebbe stato lui il suo successore, quando fosse giunto il momento.
+[NARRATORE] Ma il re aveva cinquant'anni. Saul appena trenta.
+[NARRATORE] Avrebbe dovuto aspettare forse altri vent'anni prima di ottenere ciò che desiderava.
+[NARRATORE] E Saul non aveva intenzione di aspettare.
+[NARRATORE] L'ambizione prese il sopravvento. Decise che avrebbe anticipato la successione, liberandosi del sovrano con le proprie mani.
+
+======================================================================
+SCENA 4 (parte B) - IL TRADIMENTO   [file: scena4b]
+======================================================================
+[NARRATORE] Grazie alla nuova fiducia del re, Saul aveva ottenuto le chiavi delle stanze reali. Non perse tempo. Quella stessa notte, armato della propria spada, si introdusse nella camera del sovrano mentre dormiva.
+[NARRATORE] Ma prima che potesse avvicinarsi al letto, le porte si spalancarono.
+[NARRATORE] Un gruppo di guardie reali irruppe nella stanza, circondando Saul e costringendolo a lasciare cadere la spada.
+[NARRATORE] Il re si svegliò lentamente. Si alzò dal letto e guardò Saul, ormai privo di ogni possibilità di fuga.
+[NARRATORE] Poi pronunciò poche parole:
+[IL RE] “Ti avevo affidato una parte del mio potere. Volevo vedere se fossi degno di riceverne ancora. Ora so che non lo sei mai stato.”
+[NARRATORE] La promessa della successione era stata soltanto una prova di fiducia. E Saul l'aveva appena fallita.
+
+======================================================================
+SCENA 5 - VESPERA   [file: scena5]
+======================================================================
+[NARRATORE] Il tradimento di Saul non poteva essere perdonato.
+[NARRATORE] Il sovrano, ormai certo della sua colpevolezza, non volle concedergli una morte rapida. Aveva deciso per lui una punizione ben peggiore.
+[NARRATORE] Saul sarebbe stato privato di tutto ciò che aveva desiderato: il potere, il prestigio e persino la sua stessa umanità.
+[NARRATORE] Per questo, il re ordinò di convocare una donna proveniente da un villaggio lontano.
+[NARRATORE] Una donna di cui si raccontavano storie oscure. Una donna che conosceva arti proibite e maledizioni dimenticate.
+[NARRATORE] Il suo nome era Vespera.
+[NARRATORE] Quando si presentò al cospetto del sovrano, non ebbe bisogno di spiegazioni. Le bastò uno sguardo a Saul per comprendere il motivo della sua convocazione.
+[NARRATORE] Davanti al re, Vespera pronunciò parole incomprensibili. Un'antica magia avvolse Saul, cancellando lentamente la sua forma umana.
+[NARRATORE] Da quel momento, l'uomo che aveva tanto desiderato il potere sarebbe stato condannato a strisciare sulla terra, prigioniero di un corpo che non gli apparteneva più.
+
+======================================================================
+SCENA 6 - LA VERA NATURA   [file: scena6]
+======================================================================
+[VESPERA] Per anni hai ingannato, manipolato e tradito chiunque ti fosse vicino.
+[VESPERA] Hai indossato il volto di un uomo rispettabile, nascondendo ciò che sei sempre stato.
+[VESPERA] Ora non avrai più bisogno di fingere.
+[VESPERA] Da questo momento, sarai condannato a vivere nella forma che ti appartiene davvero.
+[VESPERA] Perché un uomo che ha trascorso la propria vita strisciando nell'ombra non merita altro che diventare ciò che è sempre stato.
+[VESPERA] Un serpente.
+[NARRATORE] L'incantesimo si completa. Saul non è più un uomo.
+
+======================================================================
+SCENA 7 - L'INFERNO   [file: scena7]
+======================================================================
+[VESPERA] La tua nuova forma sarà soltanto l'inizio della tua condanna.
+[VESPERA] Sarai condannato a vagare in luoghi dimenticati da ogni forma di vita, dove ogni passo sarà una tortura e ogni prova una nuova sofferenza.
+[VESPERA] Non conoscerai riposo, non troverai conforto. Ogni luogo sarà peggiore del precedente e ogni tentativo di avanzare ti ricorderà la condanna che ti sei meritato.
+[VESPERA] Questo sarà il tuo Inferno, Saul.
+[VESPERA] E non ci sarà fine alla tua sofferenza.
