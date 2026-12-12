@@ -55,16 +55,17 @@ void particles_update(float dt) {
         Particle *p = spawn(); g_acc_ember -= 1.0f;
         if (p) {
             p->kind = K_EMBER; p->size = (rng_f() < 0.6f) ? 0 : 1;
-            p->x = 500 + rng_range(-14, 80); p->y = 440 + rng_range(-8, 20);
+            { int c = (int)(rng_f() * ART_FLAME_COUNT); if (c >= ART_FLAME_COUNT) c = ART_FLAME_COUNT - 1;
+                p->x = ART_FLAMES[c][0] + rng_range(-3, 3); p->y = ART_FLAMES[c][1] - ART_FLAMES[c][2]; }
             p->vx = rng_range(-6, 10); p->vy = -rng_range(18, 44); p->life = rng_range(2.0f, 3.8f);
         }
     }
     while (g_acc_smoke >= 1.0f) {    /* fumo sottile che sale dalle candele */
         Particle *p = spawn(); g_acc_smoke -= 1.0f;
         if (p) {
-            int c = (int)(rng_f() * ART_CANDLE_COUNT); if (c >= ART_CANDLE_COUNT) c = ART_CANDLE_COUNT - 1;
+            int c = (int)(rng_f() * ART_FLAME_COUNT); if (c >= ART_FLAME_COUNT) c = ART_FLAME_COUNT - 1;
             p->kind = K_SMOKE; p->size = 2;
-            p->x = ART_CANDLES[c][0] + rng_range(-2, 2); p->y = ART_CANDLES[c][1] - 12.0f;
+            p->x = ART_FLAMES[c][0] + rng_range(-2, 2); p->y = ART_FLAMES[c][1] - ART_FLAMES[c][2] - 4.0f;
             p->vx = rng_range(-3, 6); p->vy = -rng_range(14, 28); p->life = rng_range(3.0f, 4.5f);
         }
     }
@@ -72,7 +73,7 @@ void particles_update(float dt) {
         Particle *p = spawn(); g_acc_spirit -= 1.0f;
         if (p) {
             p->kind = K_SPIRIT; p->size = (rng_f() < 0.5f) ? 1 : 2;
-            p->x = 60 + rng_f() * 300; p->y = 480 + rng_range(-10, 30);
+            p->x = 150 + rng_f() * 270; p->y = 470 + rng_range(0, 45);      /* dal cerchio runico attorno al serpente */
             p->vx = rng_range(-4, 4); p->vy = -rng_range(10, 26); p->life = rng_range(3.0f, 5.0f);
         }
     }

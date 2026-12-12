@@ -14,7 +14,7 @@
 typedef struct { short *data; int len; } Sfx;
 typedef struct { const Sfx *sfx; int pos; } Voice;
 
-static const char *k_names[SFX_COUNT] = { "sfx_navigate", "sfx_confirm" };
+static const char *k_names[SFX_COUNT] = { "sfx_navigate", "sfx_confirm", "sfx_thunder" };
 static Sfx g_sfx[SFX_COUNT];
 static Voice g_voice[MAX_VOICES];
 static volatile int g_run = 0;

@@ -20,18 +20,12 @@ int assets_load(Assets *a) {
     char n[32];
     int i;
     memset(a, 0, sizeof(*a));
-    a->sky = ld(a, "sky");           a->clouds = ld(a, "clouds");
-    a->castle = ld(a, "castle");     a->fog_far = ld(a, "fog_far");
-    a->fog_near = ld(a, "fog_near"); a->ground = ld(a, "ground");
-    a->foreground = ld(a, "foreground");
-    a->rune = ld(a, "rune");         a->glow = ld(a, "glow");
-    a->moonglow = ld(a, "moonglow"); a->vignette = ld(a, "vignette");
-    a->shade = ld(a, "shade");       a->title = ld(a, "title");
-    a->title_glow = ld(a, "title_glow");
-    a->menu_frame = ld(a, "menu_frame"); a->version = ld(a, "version");
-    a->hint = ld(a, "hint");         a->selector = ld(a, "selector");
+    a->bg = ld(a, "bg");             a->fog = ld(a, "fog");
+    a->glow = ld(a, "glow");         a->flash_glow = ld(a, "flash_glow");
     a->ember[0] = ld(a, "ember_s");  a->ember[1] = ld(a, "ember_m"); a->ember[2] = ld(a, "ember_l");
     for (i = 0; i < 3; i++) { snprintf(n, sizeof(n), "flame_%d", i); a->flame[i] = ld(a, n); }
+    for (i = 0; i < ART_BOLT_COUNT; i++) { snprintf(n, sizeof(n), "bolt_%d", i); a->bolt[i] = ld(a, n); }
+    for (i = 0; i < ART_TONGUE_FRAMES; i++) { snprintf(n, sizeof(n), "tongue_%d", i); a->tongue[i] = ld(a, n); }
     for (i = 0; i < MENU_ITEM_COUNT; i++) {
         snprintf(n, sizeof(n), "btn_%d_n", i); a->btn_n[i] = ld(a, n);
         snprintf(n, sizeof(n), "btn_%d_s", i); a->btn_s[i] = ld(a, n);
@@ -43,10 +37,10 @@ int assets_load(Assets *a) {
 
 void assets_free(Assets *a) {
     int i;
-    fr(&a->sky); fr(&a->clouds); fr(&a->castle); fr(&a->fog_far); fr(&a->fog_near);
-    fr(&a->ground); fr(&a->foreground); fr(&a->rune); fr(&a->glow); fr(&a->moonglow);
-    fr(&a->vignette); fr(&a->shade); fr(&a->title); fr(&a->title_glow); fr(&a->hint); fr(&a->selector); fr(&a->menu_frame); fr(&a->version);
+    fr(&a->bg); fr(&a->fog); fr(&a->glow); fr(&a->flash_glow);
     for (i = 0; i < 3; i++) { fr(&a->ember[i]); fr(&a->flame[i]); }
+    for (i = 0; i < ART_BOLT_COUNT; i++) fr(&a->bolt[i]);
+    for (i = 0; i < ART_TONGUE_FRAMES; i++) fr(&a->tongue[i]);
     for (i = 0; i < MENU_ITEM_COUNT; i++) { fr(&a->btn_n[i]); fr(&a->btn_s[i]); }
     for (i = 0; i < ART_SNAKE_FRAMES; i++) fr(&a->snake[i]);
 }
